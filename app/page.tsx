@@ -4,9 +4,11 @@ import { AreaAtuacao } from "./types";
 
 const areas: AreaAtuacao[] = [
   { titulo: "Direito Canábico", descricao: "Assessoria regulatória para cannabis medicinal, autorizações na ANVISA, habeas corpus preventivo e compliance para associações e empresas do setor." },
-  { titulo: "Direito Societário", descricao: "Constituição de empresas, fusões, aquisições e governança corporativa." },
-  { titulo: "Direito Tributário", descricao: "Planejamento tributário, defesas administrativas e judiciais." },
-  { titulo: "Contratos", descricao: "Elaboração e revisão de contratos empresariais complexos." }
+  { titulo: "Direito Penal e Execução Penal", descricao: "Constituição de empresas, fusões, aquisições e governança corporativa." },
+  { titulo: "Direito de Família e Cível", descricao: "Planejamento tributário, defesas administrativas e judiciais." },
+  { titulo: "Direito Previdenciário (INSS)", descricao: "Elaboração e revisão de contratos empresariais complexos." },
+  { titulo: "Direito Bancário", descricao: "Elaboração e revisão de contratos empresariais complexos." },
+  { titulo: "Direito Trabalhista", descricao: "Elaboração e revisão de contratos empresariais complexos." },
 ]
 
 export default function Home() {
@@ -15,18 +17,24 @@ export default function Home() {
       <section className="bg-ink">
         <div className="mx-auto max-w-6xl px-6 pt-20 pb-24 md:pt-32 md:pb-36">
           <h1 className="max-w-4xl font-serif text-4xl leading-[1.12] text-white sm:text-6xl lg:text-7xl">
-            Soluções jurídicas estratégicas para sua vida
+            Advocacia Técnica e Defesa Estratégica de Garantias
           </h1>
           <div className="mt-12 h-px w-full bg-gold/30">
             <div className="h-0.5 w-24 bg-blade" />
           </div>
-          <div className="mt-10 grid gap-10 md:grid-cols-[1fr_auto] md:items-end">
+          <div className="mt-10 grid gap-10 lg:grid-cols-[1fr_auto] lg:items-center">
             <p className="max-w-xl text-lg leading-relaxed text-neutral-300">
-              Atuamos com excelência técnica e visão de negócios para proteger e potencializar o interesse dos nossos clientes.
+              Atuação jurídica independente em Blumenau/SC e em todo o território nacional, pautada pelo rigor técnico, objetividade e proteção intransigente dos direitos fundamentais.
             </p>
-            <Link href="/contato" className="w-fit bg-gold px-8 py-4 text-xs font-bold uppercase tracking-[0.2em] text-ink border-b-2 border-gold hover:border-blade hover:bg-white transition-colors">
-              Fale com um especialista
-            </Link>
+
+            <div className="grid gap-4 sm:w-fit sm:grid-cols-2">
+              <Link href="/contato" className="flex items-center justify-center bg-gold px-6 py-4 text-center text-xs font-bold uppercase tracking-[0.2em] text-ink border-b-2 border-gold hover:border-blade hover:bg-white transition-colors">
+                Agendar Consulta
+              </Link>
+              <Link href="/areas" className="flex items-center justify-center bg-gold px-6 py-4 text-center text-xs font-bold uppercase tracking-[0.2em] text-ink border-b-2 border-gold hover:border-blade hover:bg-white transition-colors">
+                Conhecer Áreas de Atuação
+              </Link>
+            </div>
           </div>
         </div>
       </section>
@@ -57,15 +65,17 @@ export default function Home() {
       </section>
 
       <section className="bg-paper py-20 md:py-28">
-        <figure className="mx-auto max-w-3xl px-6 text-center">
-          <div className="mx-auto h-px w-16 bg-gold" />
-          <blockquote className="mt-10 font-serif text-2xl leading-relaxed text-ink md:text-3xl">
-            “A assessoria do escritório foi fundamental para a reestruturação societária da nossa empresa. Técnica e agilidade impecáveis.”
-          </blockquote>
-          <figcaption className="mt-8 text-xs uppercase tracking-[0.2em] text-neutral-500">
-            Carlos M., CEO Indústria Têxtil
-          </figcaption>
-        </figure>
+        <div className="mx-auto grid max-w-6xl gap-10 px-6 lg:grid-cols-[1fr_2fr] lg:gap-12">
+          <div>
+            <h2 className="font-serif text-3xl leading-snug md:text-4xl">
+              Rigor técnico sem prolixidade.
+            </h2>
+            <div className="mt-5 h-0.5 w-12 bg-blade" />
+          </div>
+          <p className="max-w-2xl text-lg leading-relaxed text-neutral-700">
+            Cada demanda exige análise aprofundada dos fatos, domínio da jurisprudência atualizada e estratégia clara. Nosso compromisso é oferecer uma atuação combativa na defesa das garantias constitucionais, com comunicação direta, transparência processual e soluções jurídicas construídas sob medida para a realidade concreta de cada cliente.
+          </p>
+        </div>
       </section>
     </main>
   )

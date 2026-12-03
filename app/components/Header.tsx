@@ -8,8 +8,7 @@ import Marca from "./Marca";
 
 const links = [
   { href: "/areas", texto: "Áreas" },
-  { href: "/equipe", texto: "Equipe" },
-  { href: "/artigos", texto: "Artigos" },
+  { href: "/sobre", texto: "Sobre" },
   { href: "/contato", texto: "Contato" },
 ];
 
