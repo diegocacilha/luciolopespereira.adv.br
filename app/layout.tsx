@@ -4,6 +4,7 @@ import { Playfair_Display, Lato } from "next/font/google"
 import "./globals.css"
 import Header from "./components/Header"
 import Footer from "./components/Footer"
+import WhatsAppFloat from "./components/WhatsAppFloat"
 
 const playfair = Playfair_Display({
   subsets: ['latin'],
@@ -25,6 +26,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="pt-BR" className={`${playfair.variable} ${lato.variable}`}>
       <body>
         <Header />
+        <WhatsAppFloat />
         {children}
         <Footer />
       </body>
