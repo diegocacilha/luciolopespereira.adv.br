@@ -31,7 +31,7 @@ export default function Header() {
 
   return (
     <header className="sticky top-0 z-50 bg-ink border-b-2 border-blade">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-4">
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-3">
         <Marca />
 
         <nav className="hidden lg:flex gap-10 text-xs uppercase tracking-[0.2em]">{itens}</nav>
