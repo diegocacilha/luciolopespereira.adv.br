@@ -1,67 +1,58 @@
+// app/components/Header.tsx
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { dadosAdv } from "../lib/constants";
+import Marca from "./Marca";
+
+const links = [
+  { href: "/areas", texto: "Áreas" },
+  { href: "/equipe", texto: "Equipe" },
+  { href: "/artigos", texto: "Artigos" },
+  { href: "/contato", texto: "Contato" },
+];
 
 export default function Header() {
-  const [isOpen, setIsOpen] = useState(false);
+  const [aberto, setAberto] = useState(false);
+  const caminho = usePathname();
+
+  const itens = links.map((link) => (
+    <Link
+      key={link.href}
+      href={link.href}
+      onClick={() => setAberto(false)}
+      className={`w-fit border-b py-1 transition-colors hover:text-white hover:border-blade ${
+        caminho.startsWith(link.href) ? "border-blade text-white" : "border-transparent text-neutral-400"
+      }`}
+    >
+      {link.texto}
+    </Link>
+  ));
 
   return (
-    <header className="border-b border-gray-200 bg-white">
-      <div className="max-w-7xl mx-auto px-6 py-5 flex justify-between items-center">
-        <Link href="/" className="font-serif text-2xl text-navy">
-          {dadosAdv.nome}
-        </Link>
+    <header className="sticky top-0 z-50 bg-ink border-b-2 border-blade">
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-4">
+        <Marca />
 
-        {/* Menu desktop (mantido exatamente como estava) */}
-        <nav className="hidden md:flex gap-8 text-sm uppercase tracking-wider text-gray-600">
-          <Link href="/areas" className="hover:text-navy transition-colors">Áreas</Link>
-          <Link href="/equipe" className="hover:text-navy transition-colors">Equipe</Link>
-          <Link href="/artigos" className="hover:text-navy transition-colors">Artigos</Link>
-          <Link href="/contato" className="hover:text-navy transition-colors">Contato</Link>
-        </nav>
+        <nav className="hidden lg:flex gap-10 text-xs uppercase tracking-[0.2em]">{itens}</nav>
 
-        {/* Grupo direita (botão + hamburguer) */}
-        <div className="flex items-center gap-3">
-          {/* Botão Agendar Consulta (visível sempre, original) */}
-          <Link
-            href="/contato"
-            className="bg-navy text-white px-6 py-2 text-sm hover:bg-gold hover:text-navy transition"
-          >
-            Agendar Consulta
-          </Link>
-
-          {/* Botão hamburguer (visível apenas mobile) */}
-          <button
-            onClick={() => setIsOpen(!isOpen)}
-            className="md:hidden p-2 text-navy hover:text-gold transition-colors"
-            aria-label={isOpen ? "Fechar menu" : "Abrir menu"}
-            aria-expanded={isOpen}
-          >
-            {isOpen ? (
-              <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
-              </svg>
-            ) : (
-              <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                <path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16M4 18h16" />
-              </svg>
-            )}
-          </button>
-        </div>
+        <button
+          onClick={() => setAberto(!aberto)}
+          className="lg:hidden p-2 text-gold"
+          aria-label={aberto ? "Fechar menu" : "Abrir menu"}
+          aria-expanded={aberto}
+        >
+          <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+            <path d={aberto ? "M6 18L18 6M6 6l12 12" : "M3 7h18M3 12h18M3 17h18"} />
+          </svg>
+        </button>
       </div>
 
-      {/* Menu mobile (mesmo estilo visual do site) */}
-      {isOpen && (
-        <div className="md:hidden border-t border-gray-200 bg-white">
-          <nav className="flex flex-col px-6 py-4 space-y-4 text-sm uppercase tracking-wider text-gray-600">
-            <Link href="/areas" onClick={() => setIsOpen(false)} className="hover:text-navy transition-colors">Áreas</Link>
-            <Link href="/equipe" onClick={() => setIsOpen(false)} className="hover:text-navy transition-colors">Equipe</Link>
-            <Link href="/artigos" onClick={() => setIsOpen(false)} className="hover:text-navy transition-colors">Artigos</Link>
-            <Link href="/contato" onClick={() => setIsOpen(false)} className="hover:text-navy transition-colors">Contato</Link>
-          </nav>
-        </div>
+      {aberto && (
+        <nav className="lg:hidden flex flex-col gap-4 border-t border-gold/20 px-6 py-6 text-xs uppercase tracking-[0.2em]">
+          {itens}
+        </nav>
       )}
     </header>
   );

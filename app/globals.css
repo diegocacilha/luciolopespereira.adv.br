@@ -2,18 +2,27 @@
 @import "tailwindcss";
 
 @theme {
-  --color-navy: #0A2342;
-  --color-gold: #C5A47E;
-  --color-offwhite: #F8F7F4;
+  --color-ink: #0D0D0D;
+  --color-gold: #C5A059;
+  --color-blade: #9E1B1B;
+  --color-paper: #F7F7F7;
+
+  /* apelidos para páginas ainda não atualizadas */
+  --color-navy: #0D0D0D;
+  --color-offwhite: #F7F7F7;
+
   --font-serif: var(--font-playfair);
   --font-sans: var(--font-lato);
 }
 
 @layer base {
   body {
-    @apply bg-offwhite text-gray-800 font-sans;
+    @apply bg-white text-neutral-800 font-sans antialiased;
   }
   h1, h2, h3, h4 {
-    @apply font-serif text-navy;
+    @apply font-serif text-ink;
+  }
+  a:focus-visible, button:focus-visible {
+    @apply outline-2 outline-offset-4 outline-gold;
   }
 }
