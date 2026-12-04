@@ -1,5 +1,5 @@
 // app/components/Footer.tsx
-import { dadosAdv } from "../lib/constants";
+import { dadosAdv } from "@/lib/constants";
 import Marca from "./Marca";
 
 export default function Footer() {

@@ -1,5 +1,5 @@
 // app/contato/page.tsx
-import { dadosAdv } from "../lib/constants";
+import { dadosAdv } from "@/lib/constants";
 export default function Contato() {
   return (
     <main className="max-w-7xl mx-auto px-6 py-20">

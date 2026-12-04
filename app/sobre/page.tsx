@@ -1,7 +1,7 @@
 // app/sobre/page.tsx
 import type { Metadata } from "next";
 import Link from "next/link";
-import { dadosAdv } from "../lib/constants";
+import { dadosAdv } from "@/lib/constants";
 
 export const metadata: Metadata = {
   title: `Sobre | ${dadosAdv.nome}`,
