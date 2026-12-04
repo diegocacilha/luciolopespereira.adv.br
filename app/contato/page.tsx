@@ -1,8 +1,90 @@
 // app/contato/page.tsx
 import { dadosAdv } from "@/lib/constants";
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ContactPage",
+      "@id": "https://www.luciolopespereira.adv.br/contato/#webpage",
+      "url": "https://www.luciolopespereira.adv.br/contato",
+      "name": `Contato | ${dadosAdv.nome}`,
+      "description": "Entre em contato para agendar uma consulta. Retornaremos em até 1 dia útil.",
+      "mainEntity": { "@id": "https://www.luciolopespereira.adv.br/#legalservice" },
+      "isPartOf": { "@id": "https://www.luciolopespereira.adv.br/#website" },
+      "breadcrumb": { "@id": "https://www.luciolopespereira.adv.br/contato/#breadcrumb" }
+    },
+    {
+      "@type": ["LegalService", "LocalBusiness", "Organization"],
+      "@id": "https://www.luciolopespereira.adv.br/#legalservice",
+      "name": "Lúcio Lopes Pereira - Advocacia",
+      "url": "https://www.luciolopespereira.adv.br/",
+      "telephone": "+5547991954452",
+      "email": dadosAdv.email,
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": dadosAdv.endereco,
+        "addressLocality": "Blumenau",
+        "addressRegion": "SC",
+        "addressCountry": "BR"
+      },
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "customer service",
+        "telephone": "+5547991954452",
+        "email": dadosAdv.email,
+        "areaServed": "BR",
+        "availableLanguage": "Portuguese"
+      },
+      "founder": { "@id": "https://www.luciolopespereira.adv.br/#person" }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://www.luciolopespereira.adv.br/#person",
+      "name": dadosAdv.nome,
+      "jobTitle": "Advogado",
+      "worksFor": { "@id": "https://www.luciolopespereira.adv.br/#legalservice" },
+      "hasCredential": {
+        "@type": "EducationalOccupationalCredential",
+        "credentialCategory": "OAB",
+        "identifier": dadosAdv.oab
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.luciolopespereira.adv.br/#website",
+      "url": "https://www.luciolopespereira.adv.br/",
+      "name": "Lúcio Lopes Pereira - Advocacia",
+      "publisher": { "@id": "https://www.luciolopespereira.adv.br/#legalservice" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.luciolopespereira.adv.br/contato/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Início",
+          "item": "https://www.luciolopespereira.adv.br/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Contato",
+          "item": "https://www.luciolopespereira.adv.br/contato"
+        }
+      ]
+    }
+  ]
+};
+
 export default function Contato() {
   return (
     <main className="max-w-7xl mx-auto px-6 py-20">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <h1 className="font-serif text-5xl text-navy">Contato</h1>
       <p className="mt-4 text-lg text-gray-600 max-w-2xl">
         Entre em contato para agendar uma consulta. Retornaremos em até 1 dia útil.
