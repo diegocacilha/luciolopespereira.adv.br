@@ -71,9 +71,101 @@ const areas = [
   },
 ];
 
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": ["LegalService", "LocalBusiness", "Organization"],
+      "@id": "https://www.luciolopespereira.adv.br/#legalservice",
+      "name": "Lúcio Lopes Pereira - Advocacia",
+      "description": "Escritório de advocacia com atuação consultiva e contenciosa em Direito Canábico, Penal, Família, Previdenciário, Bancário e Trabalhista.",
+      "url": "https://www.luciolopespereira.adv.br/",
+      "telephone": "+5547991954452",
+      "email": dadosAdv.email,
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": dadosAdv.endereco,
+        "addressLocality": "Blumenau",
+        "addressRegion": "SC",
+        "addressCountry": "BR"
+      },
+      "areaServed": [
+        { "@type": "City", "name": "Blumenau" },
+        { "@type": "State", "name": "Santa Catarina" },
+        { "@type": "Country", "name": "Brasil" }
+      ],
+      "founder": { "@id": "https://www.luciolopespereira.adv.br/#person" },
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Áreas de Atuação",
+        "itemListElement": areas.map((area) => ({
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": area.titulo,
+            "description": area.descricao,
+            "provider": { "@id": "https://www.luciolopespereira.adv.br/#legalservice" }
+          }
+        }))
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://www.luciolopespereira.adv.br/#person",
+      "name": dadosAdv.nome,
+      "jobTitle": "Advogado",
+      "worksFor": { "@id": "https://www.luciolopespereira.adv.br/#legalservice" },
+      "knowsAbout": areas.map((area) => area.titulo),
+      "hasCredential": {
+        "@type": "EducationalOccupationalCredential",
+        "credentialCategory": "OAB",
+        "identifier": dadosAdv.oab
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.luciolopespereira.adv.br/#website",
+      "url": "https://www.luciolopespereira.adv.br/",
+      "name": "Lúcio Lopes Pereira - Advocacia",
+      "publisher": { "@id": "https://www.luciolopespereira.adv.br/#legalservice" }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://www.luciolopespereira.adv.br/areas/#webpage",
+      "url": "https://www.luciolopespereira.adv.br/areas",
+      "name": `Áreas de Atuação | ${dadosAdv.nome}`,
+      "description": "Atuação consultiva e contenciosa voltada à proteção de direitos, prevenção de riscos e construção de teses jurídicas sólidas.",
+      "isPartOf": { "@id": "https://www.luciolopespereira.adv.br/#website" },
+      "about": { "@id": "https://www.luciolopespereira.adv.br/#legalservice" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.luciolopespereira.adv.br/areas/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Início",
+          "item": "https://www.luciolopespereira.adv.br/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Áreas de Atuação",
+          "item": "https://www.luciolopespereira.adv.br/areas"
+        }
+      ]
+    }
+  ]
+};
+
 export default function Areas() {
   return (
     <main>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <section className="bg-ink">
         <div className="mx-auto max-w-6xl px-6 py-20 md:py-28">
           <h1 className="font-serif text-4xl leading-tight text-white sm:text-6xl">Áreas de Atuação</h1>
