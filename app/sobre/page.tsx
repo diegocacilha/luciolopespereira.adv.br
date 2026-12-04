@@ -14,9 +14,97 @@ const pilares = [
   { titulo: "Atendimento Personalizado", descricao: "Acompanhamento direto com o advogado responsável, tanto no formato presencial em Blumenau quanto por atendimento digital para clientes em outras comarcas e estados." },
 ];
 
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "AboutPage",
+      "@id": "https://www.luciolopespereira.adv.br/sobre/#webpage",
+      "url": "https://www.luciolopespereira.adv.br/sobre",
+      "name": `Sobre | ${dadosAdv.nome}`,
+      "description": `${dadosAdv.nome}, advogado (${dadosAdv.oab}). Advocacia e Consultoria Estratégica em Blumenau/SC.`,
+      "isPartOf": { "@id": "https://www.luciolopespereira.adv.br/#website" },
+      "mainEntity": { "@id": "https://www.luciolopespereira.adv.br/#person" },
+      "about": { "@id": "https://www.luciolopespereira.adv.br/#legalservice" }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://www.luciolopespereira.adv.br/#person",
+      "name": dadosAdv.nome,
+      "jobTitle": "Advogado",
+      "description": "Advogado com escritório sediado no Centro de Blumenau/SC, atua na advocacia autônoma com foco em estratégia processual, defesa técnica qualificada e consultoria jurídica direta.",
+      "worksFor": { "@id": "https://www.luciolopespereira.adv.br/#legalservice" },
+      "knowsAbout": [
+        "Direito Canábico",
+        "Direito Penal e Execução Penal",
+        "Direito de Família e Cível",
+        "Direito Previdenciário (INSS)",
+        "Direito Bancário",
+        "Direito Trabalhista"
+      ],
+      "hasCredential": {
+        "@type": "EducationalOccupationalCredential",
+        "credentialCategory": "OAB",
+        "identifier": dadosAdv.oab
+      }
+    },
+    {
+      "@type": ["LegalService", "LocalBusiness", "Organization"],
+      "@id": "https://www.luciolopespereira.adv.br/#legalservice",
+      "name": "Lúcio Lopes Pereira - Advocacia",
+      "description": "Escritório de advocacia com atuação consultiva e contenciosa em Blumenau/SC e em todo o território nacional.",
+      "url": "https://www.luciolopespereira.adv.br/",
+      "telephone": "+5547991954452",
+      "email": dadosAdv.email,
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": dadosAdv.endereco,
+        "addressLocality": "Blumenau",
+        "addressRegion": "SC",
+        "addressCountry": "BR"
+      },
+      "areaServed": [
+        { "@type": "City", "name": "Blumenau" },
+        { "@type": "State", "name": "Santa Catarina" },
+        { "@type": "Country", "name": "Brasil" }
+      ],
+      "founder": { "@id": "https://www.luciolopespereira.adv.br/#person" }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.luciolopespereira.adv.br/#website",
+      "url": "https://www.luciolopespereira.adv.br/",
+      "name": "Lúcio Lopes Pereira - Advocacia",
+      "publisher": { "@id": "https://www.luciolopespereira.adv.br/#legalservice" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.luciolopespereira.adv.br/sobre/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Início",
+          "item": "https://www.luciolopespereira.adv.br/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Sobre",
+          "item": "https://www.luciolopespereira.adv.br/sobre"
+        }
+      ]
+    }
+  ]
+};
+
 export default function Sobre() {
   return (
     <main>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <section className="bg-ink">
         <div className="mx-auto max-w-6xl px-6 py-20 md:py-28">
           <h1 className="font-serif text-4xl leading-tight text-white sm:text-6xl">
